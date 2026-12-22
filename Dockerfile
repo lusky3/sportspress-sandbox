@@ -18,8 +18,10 @@ RUN apk add --no-cache \
     && pie install xdebug/xdebug \
     && apk del $PHPIZE_DEPS linux-headers
 
-# Install wp-cli
-RUN wget --max-redirect=0 https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
+# Install wp-cli, pinned to 2.12.0 (the builds repo commit that published it). WP-CLI 3.x runs
+# some commands in an admin context, where the WooCommerce and SportsPress activation
+# redirects make them exit 0 without doing anything (e.g. the Rookie theme never installs).
+RUN wget --max-redirect=0 https://raw.githubusercontent.com/wp-cli/builds/05989a431e982caf17cd94508ff9b4c5fb12ae44/phar/wp-cli.phar \
     && chmod +x wp-cli.phar \
     && mv wp-cli.phar /usr/local/bin/wp
 
